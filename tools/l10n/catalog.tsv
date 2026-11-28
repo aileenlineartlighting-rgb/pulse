@@ -6621,3 +6621,5 @@ QuickLookFilterPhotos	IDS_QUICK_LOOK_FILTER_PHOTOS	7995	图片	Photos	圖片
 QuickLookFilterVideos	IDS_QUICK_LOOK_FILTER_VIDEOS	7996	视频	Videos	影片
 QuickLookImmersive	IDS_QUICK_LOOK_IMMERSIVE	7997	沉浸式看图	Photo viewer layout	沉浸式看圖
 DockStackRemove	IDS_DOCK_STACK_REMOVE	7993	从程序坞移除	Remove from Dock	從程式塢移除
+SettingsSidebarFolderNewTab	IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB	7998	侧栏文件夹在新标签页打开	Open sidebar folders in a new tab	側欄資料夾在新分頁開啟
+SettingsSidebarFolderNewTabDesc	IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC	7999	左键单击侧栏里的文件夹时打开新标签页，当前标签页保持不变；Ctrl+左键仍然有效	Left-click a sidebar folder to open a new tab and keep the current one; Ctrl+click still works	左鍵單擊側欄裡的資料夾時開啟新分頁，目前分頁保持不變；Ctrl+左鍵仍然有效

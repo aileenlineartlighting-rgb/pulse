@@ -135,6 +135,9 @@ struct AppPrefs {
     bool close_window_with_last_tab = true;
     // Double-clicking a tab closes it, like its close button (app/last_tab_close.h).
     bool close_tab_on_double_click = false;
+    // Left-clicking a folder in the sidebar opens it in a new tab instead of
+    // navigating the active tab. Ctrl+click keeps the same behavior.
+    bool sidebar_folder_new_tab = false;
     bool confirm_recycle_delete = false; // ask before Delete moves items to the Recycle Bin
     // Sign-in launches (Run value with --startup) stay hidden behind the tray icon.
     bool start_in_tray = false;

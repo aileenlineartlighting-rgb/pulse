@@ -6614,5 +6614,7 @@
 #define IDS_QUICK_LOOK_FILTER_VIDEOS                                                     7996
 #define IDS_QUICK_LOOK_IMMERSIVE                                                         7997
 #define IDS_DOCK_STACK_REMOVE                                                            7993
+#define IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB                                              7998
+#define IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC                                         7999
 
 #endif  // PULSE_STRING_IDS_H

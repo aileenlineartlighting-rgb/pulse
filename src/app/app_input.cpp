@@ -5205,6 +5205,16 @@ LRESULT HandleLButtonDblClk(AppState* s, HWND hwnd, UINT msg, WPARAM wParam, LPA
         return 0;
 }
 
+// Opens a real sidebar folder in a new tab. Controls, tag views, files and
+// virtual places are rejected so callers can fall back to their normal handling.
+static bool OpenSidebarFolderInNewTab(AppState& s, const std::wstring& path) {
+    if (path.empty() || fs::IsVirtualPath(path) || IsSidebarTagPath(path)) return false;
+    const DWORD attrs = GetFileAttributesW(path.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY)) return false;
+    OpenFolderTab(s, path);
+    return true;
+}
+
 LRESULT HandleLButtonUp(AppState* s, HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         if (s && s->buttonPress.active) {
             const auto pressed = s->buttonPress;
@@ -5355,20 +5365,24 @@ LRESULT HandleLButtonUp(AppState* s, HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 if (GetCapture() == hwnd) ReleaseCapture();
                 // Ctrl / Shift on a tag row combines it into the open tag view;
                 // Ctrl on a quick-access row opens it in a new tab (#58-2), as the
-                // middle button does.
+                // middle button does. The sidebar setting makes that the default.
                 const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+                const bool open_new = ctrl || s->appPrefs.sidebar_folder_new_tab;
                 if (!was_active && OpenSidebarKnownFolder(*s, app::BuiltinQuickAccessFromKey(qa_drag_key),
-                        ctrl ? SidebarFolderOpenMode::NewTab : SidebarFolderOpenMode::Current)) {
+                        open_new ? SidebarFolderOpenMode::NewTab : SidebarFolderOpenMode::Current)) {
                     // The worker resolves the currently configured destination.
                 } else if (!was_active && workspace_parent >= 0) {
                     if (ctrl) OpenFolderTab(*s, path);
                     else ActivateWorkspacePane(*s, workspace_parent, workspace_pane);
                 } else if (!was_active && WorkspaceIndexFromPath(path) >= 0 && ctrl)
                     OpenWorkspaceNewTab(*s, WorkspaceIndexFromPath(path));
-                else if (!was_active && !path.empty() && !tab_row && ctrl && !qa_drag_key.empty() &&
+                else if (!was_active && !path.empty() && !tab_row && open_new && !qa_drag_key.empty() &&
                     !IsSidebarTagPath(path))
                     OpenFolderTab(*s, path);
-                else if (!was_active && !path.empty() && !tab_row &&
+                else if (!was_active && !path.empty() && !tab_row && open_new && qa_drag_key.empty() &&
+                    !IsSidebarTagPath(path) && OpenSidebarFolderInNewTab(*s, path)) {
+                    // Opened in a new tab, leaving the current one in place.
+                } else if (!was_active && !path.empty() && !tab_row &&
                     !(IsSidebarTagPath(path) && CombineSidebarTagClick(*s, path)))
                     NavigateTo(*s, path);
                 InvalidateRect(hwnd, nullptr, FALSE);
@@ -5397,7 +5411,11 @@ LRESULT HandleLButtonUp(AppState* s, HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 }
                 ResetSidebarStarDrag(*s);
                 if (GetCapture() == hwnd) ReleaseCapture();
-                if (!was_active && !path.empty()) NavigateTo(*s, path);
+                const bool open_new = (GetKeyState(VK_CONTROL) & 0x8000) != 0 ||
+                    s->appPrefs.sidebar_folder_new_tab;
+                if (!was_active && !path.empty() &&
+                    !(open_new && OpenSidebarFolderInNewTab(*s, path)))
+                    NavigateTo(*s, path);
                 InvalidateRect(hwnd, nullptr, FALSE);
                 return 0;
             }

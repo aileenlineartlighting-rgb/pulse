@@ -2684,6 +2684,27 @@ int wmain(int argc, wchar_t** argv) {
     parsed_prefs.ResetToDefaults();
     passed &= Report("reset turns double-click tab close off",
         !parsed_prefs.close_tab_on_double_click);
+    passed &= Report("sidebar new-tab setting has localized text",
+        pulse::l10n::Get(pulse::l10n::StringId::SettingsSidebarFolderNewTab) ==
+            L"\u4FA7\u680F\u6587\u4EF6\u5939\u5728\u65B0\u6807\u7B7E\u9875\u6253\u5F00" &&
+        !pulse::l10n::Get(pulse::l10n::StringId::SettingsSidebarFolderNewTabDesc).empty());
+    passed &= Report("sidebar folders open in the current tab by default",
+        !prefs.sidebar_folder_new_tab);
+    settings_ui.ToggleUi(85);
+    passed &= Report("sidebar new-tab setting enables and persists",
+        prefs.sidebar_folder_new_tab && parsed_prefs.FromJson(prefs.ToJson()) &&
+        parsed_prefs.sidebar_folder_new_tab);
+    settings_ui.ToggleUi(85);
+    passed &= Report("sidebar new-tab setting disables and persists",
+        !prefs.sidebar_folder_new_tab && parsed_prefs.FromJson(prefs.ToJson()) &&
+        !parsed_prefs.sidebar_folder_new_tab);
+    parsed_prefs.sidebar_folder_new_tab = true;
+    passed &= Report("legacy preferences keep sidebar new-tab off",
+        parsed_prefs.FromJson(L"{}") && !parsed_prefs.sidebar_folder_new_tab);
+    parsed_prefs.sidebar_folder_new_tab = true;
+    parsed_prefs.ResetToDefaults();
+    passed &= Report("reset turns sidebar new-tab off",
+        !parsed_prefs.sidebar_folder_new_tab);
     passed &= Report("confirm before deleting setting has localized text",
         !pulse::l10n::Get(pulse::l10n::StringId::SettingsConfirmDelete).empty() &&
         !pulse::l10n::Get(pulse::l10n::StringId::SettingsConfirmDeleteDesc).empty() &&

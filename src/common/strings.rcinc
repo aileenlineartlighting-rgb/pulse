@@ -6594,6 +6594,8 @@ BEGIN
     IDS_QUICK_LOOK_FILTER_PHOTOS "图片"
     IDS_QUICK_LOOK_FILTER_VIDEOS "视频"
     IDS_QUICK_LOOK_IMMERSIVE "沉浸式看图"
+    IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB "侧栏文件夹在新标签页打开"
+    IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC "左键单击侧栏里的文件夹时打开新标签页，当前标签页保持不变；Ctrl+左键仍然有效"
 END
 
 LANGUAGE 0x09, 0x01
@@ -13187,6 +13189,8 @@ BEGIN
     IDS_QUICK_LOOK_FILTER_PHOTOS "Photos"
     IDS_QUICK_LOOK_FILTER_VIDEOS "Videos"
     IDS_QUICK_LOOK_IMMERSIVE "Photo viewer layout"
+    IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB "Open sidebar folders in a new tab"
+    IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC "Left-click a sidebar folder to open a new tab and keep the current one; Ctrl+click still works"
 END
 
 // Traditional Chinese (Taiwan), generated from the Simplified entries above.
