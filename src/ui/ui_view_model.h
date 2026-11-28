@@ -48,6 +48,20 @@ inline constexpr int kSidebarFavoritesScrollbar = 4;
 inline constexpr int kSettingsMenuFixedHit = 99990;
 inline constexpr int kSettingsMenuRowHit = 100000;
 inline constexpr int kSettingsMenuOrderReset = 68;
+// Settings > 标签页与窗口: 侧栏单击打开新标签页 — one switch per sidebar section,
+// drawn in this order. The values are app::SidebarSectionId; they stay plain
+// ints because app_model.h depends on this header.
+inline constexpr int kSidebarNewTabSectionCount = 8;
+inline constexpr int kSidebarNewTabSections[kSidebarNewTabSectionCount] = {
+    7,  // Starred (收藏)
+    1,  // QuickAccess (快速访问)
+    0,  // Workspaces (工作区)
+    3,  // Drives (此电脑与磁盘)
+    4,  // Tags (标签)
+    5,  // Networks (网络位置)
+    6,  // Cloud (云盘)
+    2,  // SavedSearches (已保存的搜索)
+};
 enum class PaneHeaderIcon;
 
 inline constexpr unsigned kSettingsContextExpandedMask = 0x1f00u;
@@ -1624,6 +1638,9 @@ struct WindowViewModel {
     bool settings_close_last_tab = false;
     bool settings_close_tab_double_click = false;
     int settings_context_icon_style = 0; // Settings > 右键菜单: 0 original, 1 wide, 2 narrow
+    // Settings > 标签页与窗口: 侧栏单击打开新标签页, one bit per sidebar section
+    // (bit = SidebarSectionId); see app::kSidebarNewTabSectionOrder.
+    unsigned int settings_sidebar_new_tab_mask = 0xFFu;
     bool settings_confirm_delete = false;
     std::wstring settings_home_folder; // default location; empty = This PC
     int settings_text_render = 0; // 0 auto, 1 sharp, 2 smooth

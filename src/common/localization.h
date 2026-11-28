@@ -6604,11 +6604,21 @@ enum class StringId : UINT {
     QuickLookFilterVideos = IDS_QUICK_LOOK_FILTER_VIDEOS,
     QuickLookImmersive = IDS_QUICK_LOOK_IMMERSIVE,
     DockStackRemove = IDS_DOCK_STACK_REMOVE,
+    SettingsSidebarFolderNewTab = IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB,
+    SettingsSidebarFolderNewTabDesc = IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC,
     SettingsContextLargeIcons = IDS_SETTINGS_CONTEXT_LARGE_ICONS,
     SettingsContextLargeIconsDesc = IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC,
     SettingsContextIconOriginal = IDS_SETTINGS_CONTEXT_ICON_ORIGINAL,
     SettingsContextIconWide = IDS_SETTINGS_CONTEXT_ICON_WIDE,
     SettingsContextIconNarrow = IDS_SETTINGS_CONTEXT_ICON_NARROW,
+    SettingsSidebarNewTabStarred = IDS_SETTINGS_SIDEBAR_NEW_TAB_STARRED,
+    SettingsSidebarNewTabQuickAccess = IDS_SETTINGS_SIDEBAR_NEW_TAB_QUICK_ACCESS,
+    SettingsSidebarNewTabWorkspaces = IDS_SETTINGS_SIDEBAR_NEW_TAB_WORKSPACES,
+    SettingsSidebarNewTabDrives = IDS_SETTINGS_SIDEBAR_NEW_TAB_DRIVES,
+    SettingsSidebarNewTabTags = IDS_SETTINGS_SIDEBAR_NEW_TAB_TAGS,
+    SettingsSidebarNewTabNetworks = IDS_SETTINGS_SIDEBAR_NEW_TAB_NETWORKS,
+    SettingsSidebarNewTabCloud = IDS_SETTINGS_SIDEBAR_NEW_TAB_CLOUD,
+    SettingsSidebarNewTabSavedSearches = IDS_SETTINGS_SIDEBAR_NEW_TAB_SAVED_SEARCHES,
 };
 
 bool IsLanguageId(std::wstring_view id) noexcept;

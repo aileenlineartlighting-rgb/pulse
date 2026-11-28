@@ -6614,10 +6614,20 @@
 #define IDS_QUICK_LOOK_FILTER_VIDEOS                                                     7996
 #define IDS_QUICK_LOOK_IMMERSIVE                                                         7997
 #define IDS_DOCK_STACK_REMOVE                                                            7993
+#define IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB                                              7998
+#define IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC                                         7999
 #define IDS_SETTINGS_CONTEXT_LARGE_ICONS                                                 8000
 #define IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC                                            8001
 #define IDS_SETTINGS_CONTEXT_ICON_ORIGINAL                                               8002
 #define IDS_SETTINGS_CONTEXT_ICON_WIDE                                                   8003
 #define IDS_SETTINGS_CONTEXT_ICON_NARROW                                                 8004
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_STARRED                                             8005
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_QUICK_ACCESS                                        8006
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_WORKSPACES                                          8007
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_DRIVES                                              8008
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_TAGS                                                8009
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_NETWORKS                                            8010
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_CLOUD                                               8011
+#define IDS_SETTINGS_SIDEBAR_NEW_TAB_SAVED_SEARCHES                                      8012
 
 #endif  // PULSE_STRING_IDS_H

@@ -6621,8 +6621,18 @@ QuickLookFilterPhotos	IDS_QUICK_LOOK_FILTER_PHOTOS	7995	图片	Photos	圖片
 QuickLookFilterVideos	IDS_QUICK_LOOK_FILTER_VIDEOS	7996	视频	Videos	影片
 QuickLookImmersive	IDS_QUICK_LOOK_IMMERSIVE	7997	沉浸式看图	Photo viewer layout	沉浸式看圖
 DockStackRemove	IDS_DOCK_STACK_REMOVE	7993	从程序坞移除	Remove from Dock	從程式塢移除
+SettingsSidebarFolderNewTab	IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB	7998	侧栏单击打开新标签页	Single-click opens a new tab	側欄單擊開啟新分頁
+SettingsSidebarFolderNewTabDesc	IDS_SETTINGS_SIDEBAR_FOLDER_NEW_TAB_DESC	7999	下面每个区域可以单独选择：单击时在新标签页打开，或覆盖当前标签页；Ctrl+左键始终在新标签页打开	Each area below can open in a new tab on a single click or replace the current tab; Ctrl+click always opens a new tab	下面每個區域可以單獨選擇：單擊時在新分頁開啟，或覆蓋目前分頁；Ctrl+左鍵一律在新分頁開啟
 SettingsContextLargeIcons	IDS_SETTINGS_CONTEXT_LARGE_ICONS	8000	图标样式	Icon style	圖示樣式
 SettingsContextLargeIconsDesc	IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC	8001	右键菜单顶部剪切、复制、删除、重命名按钮：原本、宽版或窄版	Cut, Copy, Delete and Rename buttons in the context menu: original, wide or narrow	右鍵選單頂端剪切、複製、刪除、重新命名按鈕：原本、寬版或窄版
 SettingsContextIconOriginal	IDS_SETTINGS_CONTEXT_ICON_ORIGINAL	8002	原本	Original	原本
 SettingsContextIconWide	IDS_SETTINGS_CONTEXT_ICON_WIDE	8003	宽版	Wide	寬版
 SettingsContextIconNarrow	IDS_SETTINGS_CONTEXT_ICON_NARROW	8004	窄版	Narrow	窄版
+SettingsSidebarNewTabStarred	IDS_SETTINGS_SIDEBAR_NEW_TAB_STARRED	8005	收藏	Starred	收藏
+SettingsSidebarNewTabQuickAccess	IDS_SETTINGS_SIDEBAR_NEW_TAB_QUICK_ACCESS	8006	快速访问	Quick access	快速存取
+SettingsSidebarNewTabWorkspaces	IDS_SETTINGS_SIDEBAR_NEW_TAB_WORKSPACES	8007	工作区	Workspaces	工作區
+SettingsSidebarNewTabDrives	IDS_SETTINGS_SIDEBAR_NEW_TAB_DRIVES	8008	此电脑与磁盘	This PC and drives	本機與磁碟
+SettingsSidebarNewTabTags	IDS_SETTINGS_SIDEBAR_NEW_TAB_TAGS	8009	标签	Tags	標籤
+SettingsSidebarNewTabNetworks	IDS_SETTINGS_SIDEBAR_NEW_TAB_NETWORKS	8010	网络位置	Network locations	網路位置
+SettingsSidebarNewTabCloud	IDS_SETTINGS_SIDEBAR_NEW_TAB_CLOUD	8011	云盘	Cloud storage	雲端硬碟
+SettingsSidebarNewTabSavedSearches	IDS_SETTINGS_SIDEBAR_NEW_TAB_SAVED_SEARCHES	8012	已保存的搜索	Saved searches	已儲存的搜尋

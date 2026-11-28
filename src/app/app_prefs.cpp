@@ -101,6 +101,7 @@ void AppPrefs::ResetToDefaults() {
     close_window_with_last_tab = true;
     close_tab_on_double_click = false;
     context_menu_icon_style = 0;
+    sidebar_new_tab_mask = 0xFFu;
     confirm_recycle_delete = false;
     start_in_tray = false;
     lan_discovery = true;
@@ -346,6 +347,8 @@ std::wstring AppPrefs::ToJson() const {
     out += close_tab_on_double_click ? L"true" : L"false";
     out += L",\n  \"context_menu_icon_style\":";
     out += std::to_wstring(context_menu_icon_style);
+    out += L",\n  \"sidebar_new_tab_mask\":";
+    out += std::to_wstring(sidebar_new_tab_mask & 0xFFu);
     out += L",\n  \"confirm_recycle_delete\":";
     out += confirm_recycle_delete ? L"true" : L"false";
     out += L",\n  \"start_in_tray\":";
@@ -737,6 +740,18 @@ bool AppPrefs::FromJson(const std::wstring& json) {
         context_menu_icon_style = icon_style;
     else
         context_menu_icon_style = pulse::json::ExtractBool(json, L"context_menu_large_icons", false) ? 1 : 0;
+    // 侧栏单击打开新标签页: migrated from the earlier three-way mode. Mode 0
+    // replaced the current tab (all switches off); 1 and 2 meant a new tab.
+    const int sidebar_mask = pulse::json::ExtractInt(json, L"sidebar_new_tab_mask", -1);
+    const int sidebar_mode = pulse::json::ExtractInt(json, L"sidebar_open_mode", -1);
+    if (sidebar_mask >= 0)
+        sidebar_new_tab_mask = static_cast<unsigned int>(sidebar_mask) & 0xFFu;
+    else if (sidebar_mode >= 0)
+        sidebar_new_tab_mask = sidebar_mode == 0 ? 0u : 0xFFu;
+    else if (pulse::json::ExtractBool(json, L"sidebar_folder_new_tab", false))
+        sidebar_new_tab_mask = 0xFFu;
+    else
+        sidebar_new_tab_mask = 0xFFu;
     confirm_recycle_delete = pulse::json::ExtractBool(json, L"confirm_recycle_delete", false);
     start_in_tray = pulse::json::ExtractBool(json, L"start_in_tray", false);
     lan_discovery = pulse::json::ExtractBool(json, L"lan_discovery", true);
