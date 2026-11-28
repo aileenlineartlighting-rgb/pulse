@@ -6621,3 +6621,5 @@ QuickLookFilterPhotos	IDS_QUICK_LOOK_FILTER_PHOTOS	7995	图片	Photos	圖片
 QuickLookFilterVideos	IDS_QUICK_LOOK_FILTER_VIDEOS	7996	视频	Videos	影片
 QuickLookImmersive	IDS_QUICK_LOOK_IMMERSIVE	7997	沉浸式看图	Photo viewer layout	沉浸式看圖
 DockStackRemove	IDS_DOCK_STACK_REMOVE	7993	从程序坞移除	Remove from Dock	從程式塢移除
+SettingsContextLargeIcons	IDS_SETTINGS_CONTEXT_LARGE_ICONS	8000	右键菜单大图标带文字	Large icons with labels in the context menu	右鍵選單大圖示含文字
+SettingsContextLargeIconsDesc	IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC	8001	将右键菜单顶部的剪切、复制、重命名、删除按钮放大，并在图标下方显示名称	Enlarge the Cut, Copy, Rename and Delete buttons at the top of the context menu and show their names underneath	將右鍵選單頂端的剪切、複製、重新命名、刪除按鈕放大，並在圖示下方顯示名稱

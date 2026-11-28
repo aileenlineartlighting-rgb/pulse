@@ -6614,5 +6614,7 @@
 #define IDS_QUICK_LOOK_FILTER_VIDEOS                                                     7996
 #define IDS_QUICK_LOOK_IMMERSIVE                                                         7997
 #define IDS_DOCK_STACK_REMOVE                                                            7993
+#define IDS_SETTINGS_CONTEXT_LARGE_ICONS                                                 8000
+#define IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC                                            8001
 
 #endif  // PULSE_STRING_IDS_H

@@ -6604,6 +6604,8 @@ enum class StringId : UINT {
     QuickLookFilterVideos = IDS_QUICK_LOOK_FILTER_VIDEOS,
     QuickLookImmersive = IDS_QUICK_LOOK_IMMERSIVE,
     DockStackRemove = IDS_DOCK_STACK_REMOVE,
+    SettingsContextLargeIcons = IDS_SETTINGS_CONTEXT_LARGE_ICONS,
+    SettingsContextLargeIconsDesc = IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC,
 };
 
 bool IsLanguageId(std::wstring_view id) noexcept;
