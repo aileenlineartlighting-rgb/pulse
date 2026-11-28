@@ -6606,6 +6606,9 @@ enum class StringId : UINT {
     DockStackRemove = IDS_DOCK_STACK_REMOVE,
     SettingsContextLargeIcons = IDS_SETTINGS_CONTEXT_LARGE_ICONS,
     SettingsContextLargeIconsDesc = IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC,
+    SettingsContextIconOriginal = IDS_SETTINGS_CONTEXT_ICON_ORIGINAL,
+    SettingsContextIconWide = IDS_SETTINGS_CONTEXT_ICON_WIDE,
+    SettingsContextIconNarrow = IDS_SETTINGS_CONTEXT_ICON_NARROW,
 };
 
 bool IsLanguageId(std::wstring_view id) noexcept;

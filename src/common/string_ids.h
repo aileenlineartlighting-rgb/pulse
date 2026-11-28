@@ -6616,5 +6616,8 @@
 #define IDS_DOCK_STACK_REMOVE                                                            7993
 #define IDS_SETTINGS_CONTEXT_LARGE_ICONS                                                 8000
 #define IDS_SETTINGS_CONTEXT_LARGE_ICONS_DESC                                            8001
+#define IDS_SETTINGS_CONTEXT_ICON_ORIGINAL                                               8002
+#define IDS_SETTINGS_CONTEXT_ICON_WIDE                                                   8003
+#define IDS_SETTINGS_CONTEXT_ICON_NARROW                                                 8004
 
 #endif  // PULSE_STRING_IDS_H
